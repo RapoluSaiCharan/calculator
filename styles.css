@@ -1,0 +1,228 @@
+:root {
+  --bg-top: #f3d9c6;
+  --bg-bottom: #f8f4ee;
+  --panel: rgba(27, 29, 37, 0.92);
+  --panel-edge: rgba(255, 255, 255, 0.08);
+  --text-main: #f7f3eb;
+  --text-soft: #c7baae;
+  --accent: #ffb454;
+  --accent-deep: #db7d2d;
+  --accent-soft: rgba(255, 180, 84, 0.18);
+  --key: rgba(255, 255, 255, 0.08);
+  --key-soft: rgba(255, 255, 255, 0.12);
+  --shadow: 0 28px 70px rgba(58, 33, 17, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  color: #251d18;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 34%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+body::before {
+  width: 18rem;
+  height: 18rem;
+  top: 4rem;
+  right: 6%;
+  background: rgba(255, 183, 77, 0.25);
+}
+
+body::after {
+  width: 22rem;
+  height: 22rem;
+  bottom: 3rem;
+  left: 5%;
+  background: rgba(179, 113, 60, 0.16);
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+}
+
+.calculator-panel {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.calculator {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1.5rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 24%),
+    var(--panel);
+  box-shadow: var(--shadow);
+  animation: rise-in 850ms ease 120ms both;
+}
+
+.display {
+  padding: 1.1rem 1rem 1.3rem;
+  border-radius: 1.45rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+}
+
+.display-label,
+.result-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.expression {
+  min-height: 3.6rem;
+  margin: 0.8rem 0 1.1rem;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.15;
+  text-align: right;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.result {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.key {
+  border: 0;
+  border-radius: 1.2rem;
+  min-height: 4.1rem;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: var(--key);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.key:hover,
+.key:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+  outline: none;
+}
+
+.key:active {
+  transform: translateY(0);
+}
+
+.key-soft {
+  color: #ffe3be;
+  background: var(--key-soft);
+}
+
+.key-science {
+  font-size: 0.95rem;
+  color: #f5dcc2;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.key-operator {
+  background: var(--accent-soft);
+  color: #ffd8a3;
+}
+
+.key-equals {
+  min-height: 4.4rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #23160d;
+}
+
+.key-span-2 {
+  grid-column: span 2;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    padding: 0;
+  }
+
+  .calculator-panel {
+    justify-content: stretch;
+  }
+
+  .calculator {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .calculator {
+    padding: 1rem;
+  }
+
+  .display {
+    padding: 1rem 0.9rem 1.1rem;
+  }
+
+  .keypad {
+    gap: 0.7rem;
+  }
+
+  .key {
+    min-height: 3.6rem;
+    font-size: 1.1rem;
+    border-radius: 1rem;
+  }
+
+  .key-equals {
+    min-height: 3.9rem;
+  }
+}
